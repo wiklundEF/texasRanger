@@ -3,7 +3,7 @@ import json
 import os
 
 # 1. Fetch the Chuck Norris fact
-url = "https://api.chucknorris.io/jokes/random"
+url = "https://api.chucknorris.io/jokes/random?category=dev"
 response = requests.get(url)
 
 if response.status_code == 200:
