@@ -1,26 +1,22 @@
 name: Daily Chuck Norris Fact
-
 on:
   schedule:
-    # This runs at 8:00 AM UTC every day. Adjust the hour as needed for your timezone.
-    - cron: '0 8 * * *'
-  workflow_dispatch: # Allows you to run it manually from the GitHub UI for testing
-
+    # 7:00 AM CET = 6:00 AM UTC (winter) / 5:00 AM UTC (summer, CEST)
+    # Using 6:00 AM UTC as a reasonable year-round default
+    - cron: '0 6 * * 1-5'
+  workflow_dispatch:
 jobs:
   post_to_slack:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.10'
-
       - name: Install dependencies
         run: pip install requests
-
       - name: Run script
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
